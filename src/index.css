@@ -1,0 +1,350 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   OptiChain Consulting — "Energetic Authority" design system
+   Deep midnight navy base · emerald→teal→cyan flow gradient · gold accent
+   ========================================================================== */
+
+@theme {
+  /* Brand — flow (emerald → teal → cyan): growth & supply-chain movement */
+  --color-flow-50: #ecfdf5;
+  --color-flow-100: #d1fae5;
+  --color-flow-300: #6ee7c7;
+  --color-flow-400: #34e5b0;
+  --color-flow-500: #10b981;
+  --color-flow-600: #0ea5a9;
+  --color-flow-700: #0e7d8f;
+  --color-cyan: #22d3ee;
+
+  /* Accent — gold (Ghana nod / premium spark) */
+  --color-gold-300: #ffdd8f;
+  --color-gold-400: #f5c451;
+  --color-gold-500: #f5b841;
+  --color-gold-600: #d99a26;
+
+  /* Midnight navy surfaces */
+  --color-ink-950: #060b14;
+  --color-ink-900: #0a1424;
+  --color-ink-850: #0d1a2e;
+  --color-ink-800: #10233c;
+  --color-ink-700: #17324f;
+
+  /* Text */
+  --color-mist-50: #eef4fb;
+  --color-mist-100: #dbe6f2;
+  --color-mist-200: #c7d5e6;
+  --color-mist-300: #a9bad2;
+  --color-mist-400: #8ca0bd;
+  --color-mist-500: #6b7f9e;
+
+  /* Semantic hairlines / fills (theme-aware — overridden for light below) */
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-fill: rgba(255, 255, 255, 0.04);
+  --color-fill-strong: rgba(255, 255, 255, 0.07);
+  /* Text that always sits on a bright accent (button labels) — stays dark */
+  --color-onaccent: #04140d;
+
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow-glow: 0 0 60px -12px rgba(16, 185, 129, 0.5);
+  --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  --shadow-soft: 0 18px 44px -28px rgba(0, 0, 0, 0.8);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------- Effect surfaces (default = Midnight / dark theme) ------------- */
+:root {
+  --glass-bg: linear-gradient(160deg, rgba(23, 50, 79, 0.55), rgba(10, 20, 36, 0.65));
+  --glass-strong-bg: rgba(10, 20, 36, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --ring-glow: linear-gradient(140deg, rgba(52, 229, 176, 0.45), rgba(34, 211, 238, 0.12) 42%, transparent 72%);
+  --lift-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+  --lift-shadow-hover: 0 26px 60px -28px rgba(0, 0, 0, 0.9), 0 0 40px -22px rgba(52, 229, 176, 0.55);
+  --text-grad: linear-gradient(100deg, #eef4fb 0%, #6ee7c7 45%, #22d3ee 78%, #eef4fb 100%);
+  --sel-bg: rgba(52, 229, 176, 0.28);
+  --sel-fg: #ffffff;
+  --aurora-opacity: 1;
+}
+
+/* ----------------------- Daylight / light theme ------------------------- */
+:root[data-theme='light'] {
+  /* Warm off-white surfaces */
+  --color-ink-950: #f5f4ef;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f3f1ea;
+  --color-ink-800: #ebe8df;
+  --color-ink-700: #d8d3c7;
+
+  /* Deep navy text on light */
+  --color-mist-50: #14213a;
+  --color-mist-100: #1e2c46;
+  --color-mist-200: #33415a;
+  --color-mist-300: #4c5a72;
+  --color-mist-400: #586680;
+  --color-mist-500: #7c8698;
+
+  /* Accents darkened for contrast on light */
+  --color-flow-300: #0c8f6a;
+  --color-flow-400: #0a7d5b;
+  --color-flow-500: #0a7f60;
+  --color-flow-600: #0a7e7e;
+  --color-cyan: #0891b2;
+  --color-gold-300: #d9a521;
+  --color-gold-400: #c2900f;
+  --color-gold-500: #a97a15;
+
+  --color-line: rgba(20, 33, 58, 0.1);
+  --color-line-strong: rgba(20, 33, 58, 0.18);
+  --color-fill: rgba(20, 33, 58, 0.03);
+  --color-fill-strong: rgba(20, 33, 58, 0.06);
+  --color-onaccent: #ffffff;
+
+  --glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.82));
+  --glass-strong-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(20, 33, 58, 0.12);
+  --grid-line: rgba(20, 33, 58, 0.045);
+  --ring-glow: linear-gradient(140deg, rgba(11, 143, 105, 0.32), rgba(8, 145, 178, 0.1) 42%, transparent 72%);
+  --lift-shadow: 0 18px 40px -28px rgba(20, 33, 58, 0.28);
+  --lift-shadow-hover: 0 24px 50px -26px rgba(20, 33, 58, 0.3), 0 0 30px -20px rgba(11, 143, 105, 0.28);
+  --text-grad: linear-gradient(100deg, #14213a 0%, #0b8f69 42%, #0891b2 74%, #14213a 100%);
+  --sel-bg: rgba(11, 143, 105, 0.18);
+  --sel-fg: #14213a;
+  --aurora-opacity: 0.5;
+
+  --shadow-glow: 0 0 60px -18px rgba(11, 143, 105, 0.35);
+}
+
+/* Explicit glass borders per theme — higher specificity than `.glass` so the
+   value never depends on custom-property resolution order. */
+:root .glass,
+:root .glass-strong {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+:root[data-theme='light'] .glass,
+:root[data-theme='light'] .glass-strong {
+  border: 1px solid rgba(20, 33, 58, 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    transition: background-color 0.4s ease;
+  }
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink-950);
+    color: var(--color-mist-200);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* `clip` (not `hidden`) prevents body from becoming a scroll container,
+       which would force overflow-y:auto and break window-based scroll effects. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--sel-bg);
+    color: var(--sel-fg);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-mist-50);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-flow-600), var(--color-ink-700));
+    border-radius: 99px;
+    border: 3px solid var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flow-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ============================ Utilities ================================== */
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .text-gradient {
+    background: var(--text-grad);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-flow {
+    background: linear-gradient(100deg, var(--color-flow-400), var(--color-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gold {
+    background: linear-gradient(100deg, var(--color-gold-300), var(--color-gold-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Glass surface */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-strong {
+    background: var(--glass-strong-bg);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  /* Gradient hairline border via mask */
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--ring-glow);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Understated top-edge accent used on hover for cards (replaces neon glow) */
+  .accent-top {
+    position: relative;
+  }
+  .accent-top::after {
+    content: '';
+    position: absolute;
+    inset-inline: 1.5rem;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-flow-500), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .accent-top:hover::after {
+    opacity: 0.55;
+  }
+
+  .glow-flow { box-shadow: var(--shadow-glow); }
+
+  /* Moderate emerald lift for feature cards — cohesion with the hero without
+     the old neon. Applied on hover. */
+  .lift-flow {
+    box-shadow: var(--lift-shadow);
+  }
+  .lift-flow:hover {
+    box-shadow: var(--lift-shadow-hover);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* ============================ Keyframe FX =============================== */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -4%, 0) scale(1.12); }
+  66% { transform: translate3d(-5%, 5%, 0) scale(0.95); }
+}
+.animate-aurora { animation: aurora-drift 22s ease-in-out infinite; }
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+.animate-shimmer { animation: shimmer 6s linear infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(7px); opacity: 0.35; }
+}
+.animate-bob { animation: bob 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
