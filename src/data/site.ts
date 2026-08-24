@@ -7,10 +7,11 @@ import {
   FileText,
   GraduationCap,
   BadgeCheck,
-  Network,
+  TrendingDown,
   ShieldCheck,
-  Handshake,
-  Sparkles,
+  Gauge,
+  FileCheck,
+  Scale,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -117,24 +118,29 @@ export interface Strength {
 }
 export const strengths: Strength[] = [
   {
-    icon: Network,
-    title: 'Oil, gas & energy pedigree',
-    body: 'Proven experience across oil and gas, engineering, and energy sectors at the highest level.',
+    icon: TrendingDown,
+    title: 'Cost savings',
+    body: 'Reduce procurement costs by identifying and delivering sustainable savings opportunities.',
   },
   {
     icon: ShieldCheck,
-    title: 'Local-content mastery',
-    body: 'Deep understanding of Ghana’s local-content regulations and the compliance that satisfies them.',
+    title: 'Compliance & risk',
+    body: 'Ensure regulatory compliance while minimizing audit findings and procurement risks.',
   },
   {
-    icon: Handshake,
-    title: 'Regulatory network',
-    body: 'A strong, trusted network within Ghana’s business and regulatory ecosystem opens doors faster.',
+    icon: Gauge,
+    title: 'Supplier performance',
+    body: 'Improve supplier performance through effective monitoring, evaluation, and accountability.',
   },
   {
-    icon: Sparkles,
-    title: 'Operational excellence',
-    body: 'A relentless commitment to transparency, sustainability, and measurable operational results.',
+    icon: FileCheck,
+    title: 'Contract governance',
+    body: 'Strengthen contract governance to reduce disputes and enhance contract outcomes.',
+  },
+  {
+    icon: Scale,
+    title: 'Transparency & trust',
+    body: 'Deliver transparent procurement processes that build stakeholder trust and confidence.',
   },
 ]
 
