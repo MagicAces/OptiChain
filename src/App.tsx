@@ -5,7 +5,8 @@ import { Hero } from './components/Hero'
 import { Heritage } from './components/Heritage'
 import { Stats } from './components/Stats'
 import { Services } from './components/Services'
-import { WhyUs } from './components/WhyUs'
+import { About } from './components/About'
+import { ValueProps } from './components/ValueProps'
 import { Process } from './components/Process'
 import { Team } from './components/Team'
 import { Contact } from './components/Contact'
@@ -35,7 +36,8 @@ export default function App() {
         <Heritage />
         <Stats />
         <Services />
-        <WhyUs />
+        <About />
+        <ValueProps />
         <Process />
         <Team />
         <Contact />
