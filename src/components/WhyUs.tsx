@@ -5,7 +5,7 @@ import { Eyebrow, Reveal, SectionGlow } from './primitives'
 export function WhyUs() {
   return (
     <section
-      id="why"
+      id="about"
       className="relative scroll-mt-24 overflow-hidden border-y border-line bg-ink-900/40 py-20 sm:py-28"
     >
       <SectionGlow className="-left-20 top-10" />
@@ -15,7 +15,7 @@ export function WhyUs() {
         {/* Left — about us */}
         <div className="lg:sticky lg:top-28">
           <Reveal>
-            <Eyebrow>Why work with us</Eyebrow>
+            <Eyebrow>About us</Eyebrow>
           </Reveal>
           <Reveal delay={0.06}>
             <h2 className="mt-5 text-balance text-4xl font-bold sm:text-5xl">
