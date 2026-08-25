@@ -54,7 +54,7 @@ export function ValueProps() {
               <div className="text-flow font-display text-[42px] font-extrabold leading-none md:row-span-2 md:text-[46px] lg:row-span-1 lg:text-[56px]">
                 {o.n}
               </div>
-              <h3 className="mt-3 font-display text-lg font-semibold leading-tight text-mist-50 md:mt-0 lg:mt-4 lg:text-[1.05rem]">
+              <h3 className="mt-3 font-display text-lg font-semibold leading-tight text-mist-50 md:mt-0 lg:mt-4 lg:min-h-[2.6rem] lg:text-[1.05rem]">
                 {o.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-mist-400 lg:mt-2.5 lg:text-[0.85rem]">

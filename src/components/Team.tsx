@@ -39,32 +39,43 @@ function FounderCard({ founder }: { founder: Founder }) {
     .slice(0, 2)
     .join('')
 
+  const nameBlock = (
+    <div>
+      <h3 className="font-display text-lg font-semibold text-mist-50 sm:text-[1.35rem]">
+        {founder.name}
+      </h3>
+      <div className="mt-1 text-sm text-flow-300">{founder.role}</div>
+    </div>
+  )
+
   return (
-    <div className="lift-flow group flex h-full gap-5 rounded-2xl glass p-6 sm:gap-7 sm:p-8">
-      <div className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:h-[168px] sm:w-[132px] lg:h-[190px] lg:w-[150px]">
-        {imgOk ? (
-          <img
-            src={founder.photo}
-            alt={`Portrait of ${founder.name}`}
-            onError={() => setImgOk(false)}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-flow-500/30 to-cyan/15 font-display text-2xl font-bold text-mist-50">
-            {initials}
-          </div>
-        )}
+    <div className="lift-flow group flex h-full flex-col rounded-2xl glass p-6 sm:flex-row sm:gap-7 sm:p-8">
+      {/* Mobile: portrait + name in a header row · Desktop: portrait beside all content */}
+      <div className="flex items-center gap-4 sm:block">
+        <div className="relative h-[104px] w-20 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:h-[168px] sm:w-[132px] lg:h-[190px] lg:w-[150px]">
+          {imgOk ? (
+            <img
+              src={founder.photo}
+              alt={`Portrait of ${founder.name}`}
+              onError={() => setImgOk(false)}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-flow-500/30 to-cyan/15 font-display text-2xl font-bold text-mist-50">
+              {initials}
+            </div>
+          )}
+        </div>
+        <div className="sm:hidden">{nameBlock}</div>
       </div>
-      <div className="flex min-w-0 flex-col">
-        <h3 className="font-display text-lg font-semibold text-mist-50 sm:text-[1.35rem]">
-          {founder.name}
-        </h3>
-        <div className="mt-1 text-sm text-flow-300">{founder.role}</div>
-        <p className="mt-4 text-sm leading-relaxed text-mist-400 sm:mt-5 sm:leading-[1.7]">
+
+      <div className="mt-5 flex min-w-0 flex-1 flex-col sm:mt-0">
+        <div className="hidden sm:block">{nameBlock}</div>
+        <p className="text-sm leading-relaxed text-mist-300 sm:mt-5 sm:leading-[1.7]">
           {founder.bio}
         </p>
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+        <div className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
           {founder.companies.map((c) => (
             <span
               key={c}
